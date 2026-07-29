@@ -10,5 +10,5 @@ Services trusting each other based on network location alone (flat trust inside 
 - mTLS between services with SPIFFE/SPIRE-style workload identity
 - No shared long-lived secrets between services
 - Policy-based authorization per service identity
-- `scripts/simulate.sh` — end-to-end script proving legitimate calls succeed and spoofed/untrusted identity calls are rejected
+- `scripts/simulate.sh`: end-to-end script proving legitimate calls succeed and spoofed/untrusted identity calls are rejected
 - Architecture diagram + tradeoffs section in README
