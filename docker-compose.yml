@@ -1,0 +1,32 @@
+services:
+  identity-service:
+    build:
+      context: .
+      args:
+        SERVICE: identity-service
+    ports:
+      - "8090:8090"
+    environment:
+      TRUST_DOMAIN: example.org
+      BOOTSTRAP_TOKEN: dev-bootstrap-token
+      # Deliberately short. Short-lived credentials are this design's
+      # substitute for revocation.
+      SVID_TTL: 10m
+      PORT: 8090
+
+  echo-service:
+    build:
+      context: .
+      args:
+        SERVICE: echo-service
+    ports:
+      - "8443:8443"
+    environment:
+      TRUST_DOMAIN: example.org
+      IDENTITY_URL: http://identity-service:8090
+      BOOTSTRAP_TOKEN: dev-bootstrap-token
+      NAMESPACE: default
+      SERVICE: echo
+      PORT: 8443
+    depends_on:
+      - identity-service
