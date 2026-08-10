@@ -10,7 +10,7 @@ Zero trust replaces network position with cryptographic identity. Every service 
 
 The part that is easy to get wrong is that mutual TLS alone is not zero trust. If a service accepts any caller holding a valid mesh certificate, it has replaced "anyone inside the network is trusted" with "anyone with a certificate is trusted". That is a smaller blast radius and the same mistake. Authentication answers *who is calling*; authorization is a separate decision, and this project keeps them separate.
 
-## What I built
+## Components
 
 | Component | Role |
 |---|---|
@@ -90,7 +90,7 @@ make test       # unit tests, no Docker required
 make down
 ```
 
-The whole mesh also runs without Docker, which is how I developed it:
+The whole mesh also runs without Docker:
 
 ```bash
 go run ./cmd/identity-service &
@@ -113,7 +113,7 @@ Nothing about the identity check is mocked in those last six. The thing worth pr
 
 `build-test` (`go build`, `go vet`, `go test -race`), then `docker-build`, then `e2e` which brings up the real compose stack and runs the probe against it.
 
-## Known limitations (things I'd change for a real production system)
+## Scope
 
 - **Workload attestation is a shared bootstrap token, and this is the real gap.** SPIRE proves a workload is what it claims by inspecting the platform: the Kubernetes pod it runs in, the unix UID of the calling process, the cloud instance identity document. This accepts a shared secret, so anyone holding that token can mint any identity in the domain. Everything downstream of issuance is sound; issuance itself is the weak link, and closing it properly means node and workload attestation.
 - **No automatic renewal.** Workloads fetch an SVID at startup and never refresh it, so a 10 minute TTL would break a long-running service. Real SPIRE agents rotate continuously, and adding a renewal loop is the obvious next step. The TTL is short in compose to make expiry visible, not because renewal is handled.
